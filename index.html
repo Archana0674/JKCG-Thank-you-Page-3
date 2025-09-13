@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Thank you — We've received your case</title>
+  <style>
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --accent:#0b6efd;
+      --muted:#6b7280;
+      --shadow: 0 6px 18px rgba(11,110,253,0.08);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,var(--bg),#ffffff 60%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      color:#111827;
+    }
+    .card{
+      width:100%;
+      max-width:720px;
+      background:var(--card);
+      border-radius:14px;
+      box-shadow:var(--shadow);
+      padding:36px;
+      text-align:center;
+    }
+    .icon{
+      width:88px;
+      height:88px;
+      border-radius:50%;
+      display:inline-grid;
+      place-items:center;
+      background:linear-gradient(135deg,var(--accent),#2bb67f);
+      color:white;
+      margin-bottom:18px;
+      font-size:44px;
+      line-height:1;
+    }
+    h1{
+      margin:0 0 8px 0;
+      font-size:22px;
+      letter-spacing:-0.2px;
+    }
+    p.lead{
+      margin:0 0 18px 0;
+      color:var(--muted);
+      font-size:15px;
+    }
+    .case-id{
+      display:inline-block;
+      margin:12px 0;
+      padding:8px 12px;
+      border-radius:999px;
+      background:#f1f5f9;
+      color:#0f172a;
+      font-weight:600;
+      font-size:14px;
+    }
+    .actions{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      margin-top:22px;
+      flex-wrap:wrap;
+    }
+    .btn{
+      border:0;
+      padding:12px 18px;
+      border-radius:10px;
+      font-weight:600;
+      cursor:pointer;
+      font-size:14px;
+    }
+    .btn-primary{
+      background:var(--accent);
+      color:white;
+      box-shadow: 0 6px 18px rgba(11,110,253,0.14);
+    }
+    .btn-ghost{
+      background:transparent;
+      color:var(--accent);
+      border:1px solid rgba(11,110,253,0.12);
+    }
+    .support{
+      margin-top:18px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    @media (max-width:420px){
+      .card{padding:20px}
+      .icon{width:72px;height:72px;font-size:36px}
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="thanks-title">
+    <div class="icon" aria-hidden="true">✓</div>
+
+    <h1 id="thanks-title">Thank you for contacting us</h1>
+
+    <p class="lead">Our team has received your message and will reach out shortly.</p>
+
+    <!-- Optional case/ticket number placeholder -->
+    <div id="caseContainer" aria-live="polite" style="min-height:1.6em"></div>
+
+    <p class="support">
+      If you need immediate help, call us at
+      <a href="tel:+94775064979">+94 77 506 4979</a>
+      or email <a href="mailto:support.jkcg@gmail.com">support.jkcg@gmail.com</a>.
+    </p>
+  </main>
+
+  <script>
+    // If you pass ?case=CASE1234 in the URL, it will be shown here.
+    (function(){
+      const params = new URLSearchParams(window.location.search);
+      const caseId = params.get('case'); // e.g. ?case=CASE1234
+      const caseContainer = document.getElementById('caseContainer');
+      const viewCase = document.getElementById('viewCase');
+
+      if(caseId){
+        const badge = document.createElement('span');
+        badge.className = 'case-id';
+        badge.textContent = 'Case ID: ' + caseId;
+        caseContainer.appendChild(badge);
+
+        // link to case detail page if you have one
+        // change '/cases/...' to your actual route
+        viewCase.href = '/cases/' + encodeURIComponent(caseId);
+        viewCase.style.display = 'inline-block';
+      } else {
+        // hide "View your case" if no case id
+        viewCase.style.display = 'none';
+      }
+
+      // Back to home behavior
+      document.getElementById('homeBtn').addEventListener('click', function(){
+        window.location.href = '/'; // change to your home path
+      });
+
+      // Optional: automatically focus primary action for accessibility
+      document.getElementById('homeBtn').focus();
+    })();
+  </script>
+</body>
+</html>
